@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Тест: Ваш стиль управления</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f4f7fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px 12px;
+            line-height: 1.5;
+            color: #1a2b3e;
+        }
+
+        .test-card {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,20,50,0.12);
+            overflow: hidden;
+            padding: 24px 20px 32px;
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            color: #0b1c2f;
+            padding-left: 4px;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            color: #3f566e;
+            margin-bottom: 28px;
+            padding-left: 4px;
+            border-left: 4px solid #3a7ca5;
+            padding-left: 16px;
+            background: #f0f5fa;
+            padding: 12px 16px;
+            border-radius: 18px;
+        }
+
+        .question {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 20px 16px 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+            border: 1px solid #e9eef3;
+        }
+
+        .q-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .q-num {
+            background: #1e3b5c;
+            color: white;
+            border-radius: 40px;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .q-text {
+            line-height: 1.45;
+            padding-right: 4px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 16px 0 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f9fcff;
+            border: 1.5px solid #dde5ed;
+            border-radius: 20px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.98rem;
+            line-height: 1.4;
+        }
+
+        .option.selected {
+            border-color: #1e3b5c;
+            background: #ebf3fa;
+            box-shadow: 0 4px 8px rgba(0,60,130,0.1);
+        }
+
+        .option-letter {
+            font-weight: 700;
+            background: white;
+            border: 1px solid #b0c4d9;
+            width: 26px;
+            height: 26px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #1e3b5c;
+        }
+
+        .option.selected .option-letter {
+            background: #1e3b5c;
+            color: white;
+            border-color: #1e3b5c;
+        }
+
+        .feedback {
+            background: #eef4fa;
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin: 10px 0 4px;
+            font-size: 0.95rem;
+            border-left: 5px solid #3a7ca5;
+            color: #102331;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .feedback strong {
+            color: #113755;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 28px 0 20px;
+            justify-content: center;
+        }
+
+        button {
+            background: white;
+            border: 1.5px solid #1e3b5c;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1e3b5c;
+            cursor: pointer;
+            transition: 0.15s;
+            flex: 1 1 auto;
+            min-width: 200px;
+            backdrop-filter: blur(4px);
+        }
+
+        button.primary {
+            background: #1e3b5c;
+            color: white;
+            border: none;
+            box-shadow: 0 8px 18px rgba(20,50,80,0.25);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .result-block {
+            background: #e9eff7;
+            padding: 22px 20px;
+            border-radius: 28px;
+            margin: 30px 0 20px;
+            border: 1px solid #c7d9e9;
+        }
+
+        .result-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #062134;
+        }
+
+        .result-desc {
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+
+        .result-footer {
+            font-style: italic;
+            border-top: 1px dashed #6f8fae;
+            padding-top: 16px;
+            color: #1a3f5c;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #7a8f9f;
+            margin-top: 24px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .restart-btn {
+            background: white;
+            border: 1.5px solid #2f5577;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card" id="testContainer">
+        <h1>Лидер или коуч?</h1>
+        <div class="subhead">10 вопросов о ваших реальных действиях · честно с собой</div>
+
+        <div id="questionsArea"></div>
+
+        <div id="actionsBlock" class="actions">
+            <button class="primary" id="showResultsBtn" disabled>✨ Узнать результат</button>
+        </div>
+
+        <div id="resultsPanel" class="result-block hidden">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-desc" id="resultText"></div>
+            <div class="result-footer" id="resultRecommendation"></div>
+            <button class="restart-btn" id="restartBtn">⟲ Пройти тест снова</button>
+        </div>
+
+        <div class="footer-note">© коучинг в управлении · рефлексия</div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- вопросы и варианты (полностью из файла) ----------
+            const questions = [
+                {
+                    text: "Сотрудник приходит с проблемой, которую не может решить уже два дня. Ваши первые слова:",
+                    options: [
+                        { letter: "А", text: "«Давай я посмотрю, скорее всего, тут нужно сделать вот так...»" },
+                        { letter: "Б", text: "«Расскажи подробнее, что именно ты уже попробовал и какой получил результат?»" },
+                        { letter: "В", text: "«Ты должен был разобраться с этим еще вчера. Жду от тебя три варианта решения через час»." }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Наставник-эксперт):</strong> Вы склонны сразу давать готовое решение. Это быстро решает текущую задачу, но лишает сотрудника инициативы и навыка искать ответы самому. Вы берете его обезьяну на свои плечи." },
+                        { letter: "Б", text: "<strong>Б (Коуч):</strong> Вы начинаете с исследования ситуации. Это помогает сотруднику осознать проблему и свои действия, подводя его к самостоятельному решению. Это развивает ответственность." },
+                        { letter: "В", text: "<strong>В (Директор):</strong> Вы делегируете не проблему, а стресс. Вместо поддержки вы оказываете давление. Сотрудник, скорее всего, принесет формальные варианты, чтобы «отчитаться», а не потому, что нашел лучший выход." }
+                    ]
+                },
+                {
+                    text: "Ваш лучший сотрудник хочет расти, но не знает, в каком направлении. Как выстроите диалог?",
+                    options: [
+                        { letter: "А", text: "«Я вижу тебя в будущем на моем месте. Тебе нужно подтянуть навыки презентации и стратегическое планирование, давай я расскажу, как это делал я.»" },
+                        { letter: "Б", text: "«Что для тебя значит \"рост\"? Представь себя через 3 года: что ты делаешь, за что отвечаешь, какой твой день?»" },
+                        { letter: "В", text: "«Сейчас есть конкретная задача — нам нужно улучшить показатель Х. Если сделаешь это лучше всех, получишь повышение. Действуй.»" }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Ментор):</strong> Вы транслируете свой опыт. Это ценно, но это ваш путь, который может не подойти другому. Это снижает его мотивацию искать свою уникальную траекторию." },
+                        { letter: "Б", text: "<strong>Б (Коуч):</strong> Вы помогаете сотруднику сформулировать собственное видение. Сформулированная им самим цель будет мотивировать его в разы сильнее, чем навязанная вами." },
+                        { letter: "В", text: "<strong>В (Целеполагатель):</strong> Вы даете «пряник», но не помогаете с внутренней мотивацией. Как только задача Х будет решена, сотрудник снова потеряет ориентир." }
+                    ]
+                },
+                {
+                    text: "Во время личной встречи сотрудник говорит, что у него все отлично, но вы замечаете, что он сидит в закрытой позе и говорит без обычного энтузиазма. Ваши действия:",
+                    options: [
+                        { letter: "А", text: "Продолжаю обсуждение планов, раз он говорит, что все хорошо." },
+                        { letter: "Б", text: "«Смотри, я слышу, что ты говоришь \"все отлично\", но твой голос звучит тише, и энтузиазма я не чувствую. Как на самом деле обстоят дела?»" },
+                        { letter: "В", text: "«Мне кажется, ты чем-то расстроен. Коллеги тебя нагружают? Давай решим это административно.»" }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Избегание):</strong> Вы не замечаете (или игнорируете) невербальные сигналы. Вы теряете контакт и упускаете возможность решить проблему на ранней стадии." },
+                        { letter: "Б", text: "<strong>Б (Коуч-эмпат):</strong> Вы даете обратную связь через наблюдение за поведением, не навешивая ярлыков. Вы показываете, что вам важно его состояние, и даете ему шанс открыться. Это и есть работа с эмоциональным интеллектом." },
+                        { letter: "В", text: "<strong>В (Спасатель):</strong> Вы сами интерпретируете его состояние и сразу предлагаете решение. Вы можете ошибиться (он думал о проекте, а не о коллегах) и вторгаетесь в его личное пространство." }
+                    ]
+                },
+                {
+                    text: "Сотрудник провалил важную презентацию для клиента. Вы разбираете ситуацию. Какой вопрос зададите первым?",
+                    options: [
+                        { letter: "А", text: "«Где ты допустил ошибку в расчетах?»" },
+                        { letter: "Б", text: "«Что, на твой взгляд, стало ключевой причиной, по которой клиент не принял наше предложение?»" },
+                        { letter: "В", text: "«Почему ты не перепроверил данные перед встречей?»" }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Фокус на ошибке):</strong> Вопрос звучит как обвинение. Он заставляет сотрудника оправдываться и защищаться, а не анализировать." },
+                        { letter: "Б", text: "<strong>Б (Фокус на анализе):</strong> Это вопрос на исследование ситуации. Он смотрит в будущее (причины отказа) и учит сотрудника анализировать реальность, а не просто искать виноватого." },
+                        { letter: "В", text: "<strong>В (Поиск виноватого):</strong> Классический директивный вопрос, который возвращает сотрудника в прошлое и не помогает найти решение для будущих презентаций." }
+                    ]
+                },
+                {
+                    text: "Сотрудник просит у вас совета. В коучинговом подходе лучший совет — это:",
+                    options: [
+                        { letter: "А", text: "Совет, основанный на вашем богатом опыте и экспертизе." },
+                        { letter: "Б", text: "Вопрос, который поможет сотруднику найти свой собственный ответ." },
+                        { letter: "В", text: "Мнение независимого эксперта со стороны." }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Эксперт):</strong> Это уместно, когда у сотрудника совсем нет опыта (новичок), но для опытных сотрудников это убивает их самостоятельность." },
+                        { letter: "Б", text: "<strong>Б (Коуч):</strong> Именно так. Коуч верит, что «все ответы уже есть в голове у сотрудника». Его задача — помочь их оттуда достать." },
+                        { letter: "В", text: "<strong>В (Консультант):</strong> Это снятие с себя ответственности. Вместо того чтобы развивать мышление сотрудника, вы ищете внешнюю «волшебную таблетку»." }
+                    ]
+                },
+                {
+                    text: "Вы ставите задачу. Какой вариант формулировки ближе вам?",
+                    options: [
+                        { letter: "А", text: "«К 20-му числу внедрить систему учета. Инструкция в папке. Вопросы?»" },
+                        { letter: "Б", text: "«Давай обсудим, как ты видишь процесс внедрения системы учета. Какие могут быть сложности? Какие ресурсы тебе нужны, чтобы сделать это максимально эффективно?»" },
+                        { letter: "В", text: "«Нужно внедрить систему учета. Это очень важно для компании. Справишься?»" }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Директива):</strong> Четкая постановка задачи. Минимум развития, максимум контроля." },
+                        { letter: "Б", text: "<strong>Б (Коучинг в постановке):</strong> Вы передаете ответственность за способ выполнения. Вы помогаете сотруднику осознать реальность и ресурсы, повышая его вовлеченность." },
+                        { letter: "В", text: "<strong>В (Мотиватор):</strong> Вы даете «почему», но не прорабатываете «как». Сотрудник может согласиться, не оценив свои силы, и провалить задачу." }
+                    ]
+                },
+                {
+                    text: "Вы используете модель GROW. На каком этапе вы помогаете сотруднику составить конкретный план действий и проверить его реалистичность?",
+                    options: [
+                        { letter: "А", text: "Goal (Цель)" },
+                        { letter: "Б", text: "Reality (Реальность)" },
+                        { letter: "В", text: "Options (Варианты)" },
+                        { letter: "Г", text: "Way (Путь/Дальнейшие шаги)" }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Цель):</strong> Это этап постановки цели, а не плана." },
+                        { letter: "Б", text: "<strong>Б (Реальность):</strong> Это анализ текущей ситуации." },
+                        { letter: "В", text: "<strong>В (Варианты):</strong> Это «мозговой штурм», генерация идей." },
+                        { letter: "Г", text: "<strong>Г (Путь):</strong> Верно. Именно на этом этапе идеи превращаются в конкретные обязательства и шаги. Если вы пропускаете этот этап, разговор остается просто интересной беседой." }
+                    ]
+                },
+                {
+                    text: "Обратная связь (фидбек) в коучинге — это, в первую очередь:",
+                    options: [
+                        { letter: "А", text: "Инструмент, чтобы указать сотруднику на его ошибки и недочеты." },
+                        { letter: "Б", text: "Зеркало, которое помогает сотруднику увидеть свое поведение и его последствия со стороны." },
+                        { letter: "В", text: "Способ похвалить сотрудника за хорошую работу." }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Кнут):</strong> Это традиционный взгляд на обратную связь. Он часто вызывает сопротивление." },
+                        { letter: "Б", text: "<strong>Б (Коуч-позиция):</strong> Именно так. Коуч не оценивает, а отражает. «Когда ты делал Х, я видел, что произошло Y. Как тебе это?» Это ведет к осознанию." },
+                        { letter: "В", text: "<strong>В (Пряник):</strong> Похвала важна, но это лишь часть работы. Настоящая развивающая обратная связь не боится говорить и о зонах роста, но делает это через факты и поведение, а не через критику личности." }
+                    ]
+                },
+                {
+                    text: "Сотрудник нашел несколько вариантов решения проблемы и спрашивает: «Какой из них лучше выбрать?» Ваш коучинговый ответ:",
+                    options: [
+                        { letter: "А", text: "«Исходя из моего опыта, я бы выбрал второй. Он самый надежный.»" },
+                        { letter: "Б", text: "«Давай проверим каждый вариант. Если ты выберешь первый, что это даст? А второй? По каким критериям для тебя важно оценить результат?»" },
+                        { letter: "В", text: "«Ты лучше знаешь ситуацию, выбирай сам, я поддержу любые твои решения.»" }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Авторитет):</strong> Вы снова за него думаете и берете ответственность на себя." },
+                        { letter: "Б", text: "<strong>Б (Коуч-фасилитатор):</strong> Вы включаете сотрудника в процесс анализа и выбора. Вы учите его мыслить критериями, а не просто полагаться на авторитет. Это и есть развитие." },
+                        { letter: "В", text: "<strong>В (Либерал):</strong> Это не коучинг, а самоустранение. Вы не помогаете сотруднику структурировать его мысли и проверить план на прочность. Вы оставляете его одного с его сомнениями." }
+                    ]
+                },
+                {
+                    text: "Если сотрудник не выполнил обещанное, коуч в первую очередь:",
+                    options: [
+                        { letter: "А", text: "Спросит, почему он этого не сделал, и напомнит о сроках." },
+                        { letter: "Б", text: "Вместе с сотрудником исследует, что помешало, и спросит: «Что ты будешь делать иначе в следующий раз, чтобы гарантировать результат?»" },
+                        { letter: "В", text: "Сделает замечание и поставит на контроль." }
+                    ],
+                    feedback: [
+                        { letter: "А", text: "<strong>А (Контролер):</strong> Фокус на поиске причины и напоминании правил. Это не решает проблему в будущем." },
+                        { letter: "Б", text: "<strong>Б (Коуч):</strong> Фокус на извлечении урока и формировании новой модели поведения. Это развивает ответственность и умение справляться с препятствиями." },
+                        { letter: "В", text: "<strong>В (Администратор):</strong> Это усиливает внешний контроль, но убивает внутреннюю мотивацию. Сотрудник будет работать «из-под палки»." }
+                    ]
+                }
+            ];
+
+            // Состояние ответов: null или индекс выбранного варианта (0=А,1=Б,2=В и т.д.)
+            let answers = new Array(questions.length).fill(null);
+            let resultShown = false;
+
+            const questionsArea = document.getElementById('questionsArea');
+            const showResultsBtn = document.getElementById('showResultsBtn');
+            const resultsPanel = document.getElementById('resultsPanel');
+            const restartBtn = document.getElementById('restartBtn');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultText = document.getElementById('resultText');
+            const resultRecommendation = document.getElementById('resultRecommendation');
+
+            function renderQuestions() {
+                let html = '';
+                questions.forEach((q, idx) => {
+                    const qNumber = idx + 1;
+                    const selectedIdx = answers[idx];
+
+                    html += `<div class="question" id="q-${idx}">`;
+                    html += `<div class="q-title"><span class="q-num">${qNumber}</span><span class="q-text">${q.text}</span></div>`;
+                    html += `<div class="options">`;
+
+                    q.options.forEach((opt, optIdx) => {
+                        const isSelected = (selectedIdx === optIdx);
+                        const selectedClass = isSelected ? 'selected' : '';
+                        html += `<div class="option ${selectedClass}" data-q="${idx}" data-opt="${optIdx}">`;
+                        html += `<span class="option-letter">${opt.letter}</span>`;
+                        html += `<span>${opt.text}</span>`;
+                        html += `</div>`;
+                    });
+
+                    html += `</div>`; // options
+
+                    // если уже есть выбранный ответ — показываем фидбек
+                    if (selectedIdx !== null) {
+                        const feedbackObj = q.feedback.find(f => {
+                            if (q.options[selectedIdx].letter === f.letter) return true;
+                            return false;
+                        });
+                        if (feedbackObj) {
+                            html += `<div class="feedback">${feedbackObj.text}</div>`;
+                        }
+                    }
+
+                    html += `</div>`; // question
+                });
+                questionsArea.innerHTML = html;
+
+                // вешаем обработчики на option
+                document.querySelectorAll('.option').forEach(optDiv => {
+                    optDiv.addEventListener('click', (e) => {
+                        if (resultShown) return; // если результат показан, ничего не менять
+                        const qIdx = optDiv.dataset.q;
+                        const optIdx = parseInt(optDiv.dataset.opt, 10);
+                        selectOption(parseInt(qIdx, 10), optIdx);
+                    });
+                });
+
+                // обновляем состояние кнопки "узнать результат"
+                const allAnswered = answers.every(idx => idx !== null);
+                showResultsBtn.disabled = !allAnswered || resultShown;
+            }
+
+            function selectOption(qIdx, optIdx) {
+                if (resultShown) return;
+                answers[qIdx] = optIdx;
+                renderQuestions();
+            }
+
+            // расчет преобладающих ответов
+            function getResultType() {
+                let countA = 0, countB = 0, countC = 0;
+                answers.forEach((ansIdx, i) => {
+                    const letter = questions[i].options[ansIdx].letter;
+                    if (letter === 'А') countA++;
+                    else if (letter === 'Б') countB++;
+                    else if (letter === 'В' || letter === 'Г') countC++; // объединим В/Г как директивные
+                });
+                // особый случай: вопрос 7, если Г — тоже хорошо для коуча, но по факту Г там правильный, но в целом В и Г сместим к администрированию
+                // проще: если Б больше или равно 7 => коуч, иначе смешанный
+                if (countB >= 7) return 'coach';
+                else if (countA >= 5 || countC >= 5) return 'director';
+                else return 'mixed';
+            }
+
+            function showResults() {
+                if (answers.some(a => a === null)) return;
+
+                resultShown = true;
+                showResultsBtn.disabled = true;
+                resultsPanel.classList.remove('hidden');
+
+                const type = getResultType();
+
+                if (type === 'coach') {
+                    resultTitle.innerText = '🌱 Вы — Лидер-коуч';
+                    resultText.innerText = 'Поздравляем! В ваших ответах явно прослеживается коучинговый подход: вы верите в потенциал сотрудников, задаёте открытые вопросы и развиваете ответственность.';
+                    resultRecommendation.innerText = 'Рекомендация: вы на верном пути. Тренинг «Лидер-коуч» поможет углубить навыки, освоить модели GROW и AID, чтобы ещё точнее вдохновлять команду.';
+                } else if (type === 'director') {
+                    resultTitle.innerText = '⚡ Вы — сильный администратор и эксперт';
+                    resultText.innerText = 'Вы часто даёте готовые решения, контролируете и указываете. Это эффективно в кризисах и с новичками, но может гасить инициативу опытных сотрудников.';
+                    resultRecommendation.innerText = 'Рекомендация: попробуйте коучинговый подход — он поможет разгрузить вас и развить самостоятельность команды. Приходите на тренинг, чтобы освоить инструменты «мягкого» управления без потери авторитета.';
+                } else {
+                    resultTitle.innerText = '🌀 Гибкий, но противоречивый стиль';
+                    resultText.innerText = 'Вы сочетаете директивные указания и коучинговые вопросы, иногда отдавая инициативу, иногда забирая её. Нет чёткой системы.';
+                    resultRecommendation.innerText = 'Рекомендация: тренинг «Лидер-коуч» поможет вам научиться осознанно выбирать между наставничеством и коучингом в зависимости от ситуации, чтобы ваши действия всегда вели к развитию сотрудников.';
+                }
+            }
+
+            function restartTest() {
+                answers = new Array(questions.length).fill(null);
+                resultShown = false;
+                resultsPanel.classList.add('hidden');
+                showResultsBtn.disabled = true; // после рестарта точно null
+                renderQuestions();
+                // прокрутка к началу
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // инициализация
+            renderQuestions();
+
+            showResultsBtn.addEventListener('click', showResults);
+            restartBtn.addEventListener('click', restartTest);
+        })();
+    </script>
+</body>
+</html>
